@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+code/models_n3/
+code/logs_n3/
+code/data/*.csv
+code/results_*/
+code/figures/
+code/models_*smoke*/

@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "edgefog-dqn-reward-design: simulator, results and tests for reward design in DQN Edge-Fog-Cloud scheduling"
+authors:
+  - family-names: Sheet
+    given-names: Zaid Mohammed
+    affiliation: Northern Technical University, Mosul, Iraq
+    email: zaid.mohammed@ntu.edu.iq
+  - family-names: Younis
+    given-names: Ahmed Khazal
+    affiliation: Northern Technical University, Mosul, Iraq
+license: MIT
+repository-code: "https://github.com/zaid-m-sheet/edgefog-dqn-reward-design"
+version: 1.0.0

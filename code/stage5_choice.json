@@ -1,0 +1,11 @@
+{
+ "rule": "lowest mean rank over 6 metrics x 3 loads among variants A-C, development seeds 30000-30029, main scenario",
+ "chosen": "Variant A: AW reward + DQN settings",
+ "tag": "v_a",
+ "label": "Variant A: AW reward + DQN settings (proposed)",
+ "mean_rank": {
+  "Variant A: AW reward + DQN settings": 1.889,
+  "Variant B: fixed reward + AW-DQN settings": 1.944,
+  "Variant C: AW-DQN, peak boost 2.0": 2.167
+ }
+}

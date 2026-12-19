@@ -1,0 +1,37 @@
+load,policy,non_dominated
+Light,AW-DQN [24],True
+Light,Backlog-aware greedy,True
+Light,DQN,False
+Light,"DQN, gamma = 0",True
+Light,Deadline-feasible min-energy,True
+Light,Genetic Algorithm (static mapping),False
+Light,Greedy EFT,True
+Light,Greedy cost,True
+Light,PPO (tuned),False
+Light,Q-learning (tabular),False
+Light,Static type rule,True
+Light,Variant A: AW reward + DQN settings (proposed),True
+Medium,AW-DQN [24],False
+Medium,Backlog-aware greedy,True
+Medium,DQN,False
+Medium,"DQN, gamma = 0",True
+Medium,Deadline-feasible min-energy,True
+Medium,Genetic Algorithm (static mapping),True
+Medium,Greedy EFT,True
+Medium,Greedy cost,False
+Medium,PPO (tuned),False
+Medium,Q-learning (tabular),False
+Medium,Static type rule,True
+Medium,Variant A: AW reward + DQN settings (proposed),True
+Heavy,AW-DQN [24],True
+Heavy,Backlog-aware greedy,True
+Heavy,DQN,True
+Heavy,"DQN, gamma = 0",True
+Heavy,Deadline-feasible min-energy,True
+Heavy,Genetic Algorithm (static mapping),True
+Heavy,Greedy EFT,True
+Heavy,Greedy cost,True
+Heavy,PPO (tuned),False
+Heavy,Q-learning (tabular),False
+Heavy,Static type rule,True
+Heavy,Variant A: AW reward + DQN settings (proposed),True

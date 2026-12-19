@@ -1,0 +1,42 @@
+{
+ "lambda": 8.0,
+ "validation_cost": 115.49717800286294,
+ "all": [
+  {
+   "lambda": 0.0,
+   "validation_cost": 171.6691649924499
+  },
+  {
+   "lambda": 0.5,
+   "validation_cost": 157.38170501756795
+  },
+  {
+   "lambda": 1.0,
+   "validation_cost": 149.21192110865948
+  },
+  {
+   "lambda": 2.0,
+   "validation_cost": 137.5483603586943
+  },
+  {
+   "lambda": 4.0,
+   "validation_cost": 124.10318447708634
+  },
+  {
+   "lambda": 8.0,
+   "validation_cost": 115.49717800286294
+  },
+  {
+   "lambda": 16.0,
+   "validation_cost": 143.55712668754853
+  },
+  {
+   "lambda": 32.0,
+   "validation_cost": 187.34220431397947
+  },
+  {
+   "lambda": 64.0,
+   "validation_cost": 246.34395624271363
+  }
+ ]
+}

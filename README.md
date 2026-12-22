@@ -1,7 +1,7 @@
 # edgefog-dqn-reward-design
 
 Code, results and tests behind the IJIES revision *"Reward Design in Deep Reinforcement Learning for
-Edge-Fog-Cloud Task Scheduling: A Controlled Trace-Driven Evaluation"* (Z. M. Sheet and A. K. Younis,
+Edge-Fog-Cloud Task Scheduling: A Controlled Evaluation with Trace-Driven Scenarios"* (Z. M. Sheet and A. K. Younis,
 Northern Technical University, Mosul).
 
 The repository holds a small event-driven simulator of a four-node computing continuum: two
@@ -98,7 +98,7 @@ All commands run inside `code/`. Where a time is given, it was measured on a 2-c
 | 10. Statistics, family (b) | `python stats5_family_b.py ../results/final5_test_raw.csv ../results/controls5_test_raw.csv` | `stats5_controls_family_b.csv` | 15 s |
 | 11. Mean ranks and Pareto sets | `python rank_methods.py ../results/final5_test_raw.csv ../results/controls5_test_raw.csv` | `ranks_12.csv`, `ranks_16.csv`, `pareto.csv` | seconds |
 | 12. Event traces | `python make_event_trace.py` | `results_event_trace/*.csv` | seconds |
-| 13. Figures 3 and 5–8 | `python make_result_figures.py ../results models_n3` | `figures/` | seconds |
+| 13. Result figures | `python make_result_figures.py ../results models_n3` | `figures/`: `fig5_main_metrics.png` is Fig. 5 of the paper; the validation-cost, placement, reward-control and dynamic figures are extra views not printed in the paper | seconds |
 
 You can skip steps 1–8 by using the stored results and the Zenodo models. With the stored CSV files,
 steps 9–12 give byte-identical copies of the files in `results/`.

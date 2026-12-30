@@ -1,0 +1,18 @@
+{
+ "compute_ms": {
+  "master": [0.067, 3.106, 63.55, 150.13, 591.45],
+  "pi2":    [0.066, 3.025, 64.34, 152.51, 592.94],
+  "fog":    [0.084, 1.840, 38.93, 102.55, 356.84],
+  "cloud":  [0.014, 0.361, 14.12, 29.93, 126.89]},
+ "energy_above_idle_mJ": {
+  "master": [0.0795, 3.916, 223.2, 522.7, 837.1],
+  "pi2":    [0.0778, 3.773, 215.8, 503.0, 826.6]},
+ "data_KB": [1.138, 32.0, 173.542, 586.849, 4147.2],
+ "links": {
+  "pi2":   {"mbps": 5.48,  "rtt_ms": 9.37},
+  "fog":   {"mbps": 94.84, "rtt_ms": 0.44},
+  "cloud": {"mbps": 33.81, "rtt_ms": 76.31}},
+ "loads_tasks_per_s": {"Light": 11.0, "Medium": 17.0, "Heavy": 23.0},
+ "backlog_kappa": 8.0,
+ "sources": "compute: median of 3,000/1,000/200/100/50 repetitions, 23 Dec 2026 (boards, laptop) and 25 Dec 2026 (cloud); energy: INA219, 24 Dec 2026; links: 22 Dec 2026 (boards, laptop) and 25 Dec 2026 (cloud, measured from pi2)"
+}

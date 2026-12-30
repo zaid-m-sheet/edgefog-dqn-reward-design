@@ -1,18 +1,54 @@
 # edgefog-dqn-reward-design
 
-Code, results and tests behind the IJIES revision *"Reward Design in Deep Reinforcement Learning for
-Edge-Fog-Cloud Task Scheduling: A Controlled Evaluation with Trace-Driven Scenarios"* (Z. M. Sheet and A. K. Younis,
-Northern Technical University, Mosul).
+Simulator, schedulers, protocols, and results for DQN task scheduling in an Edge-Fog-Cloud system
+(Z. M. Sheet and A. K. Younis, Northern Technical University, Mosul). The repository covers two stages:
+
+1. **Backlog-guided DQN** (version 1.1): code and results of the manuscript *"Backlog-Guided Deep Q-Learning for Task
+   Scheduling in Edge-Fog-Cloud Computing"*. See the next section.
+2. **Reward design study** (version 1.0.0, archived on Zenodo): sixteen schedulers and controls. Everything from
+   "Simulator and first stage" onwards describes that stage. Its trained DQNs are the baselines of stage 1.
+
+## Backlog-guided DQN
+
+| File (in `code/`) | Content |
+|---|---|
+| `guided_core.py` | state with the added busy time, and the action values: rule plus learned correction |
+| `guided_dqn.py` | training of the guided DQN and its three ablations |
+| `evaluate_guided.py`, `stats_guided.py` | test on episodes 90000-90029 and statistics |
+| `kappa_guided.py`, `evaluate_kappa.py` | sensitivity to the backlog price, episodes 97000-97029 |
+| `robustness_guided.py`, `decision_time_guided.py` | eleven further scenarios, episodes 95000-95029, and decision time |
+| `calib_env.py`, `calibrated_parameters.json` | parameter set measured on real devices |
+| `train_calibrated.py`, `run_calibrated.py`, `calibrated/calibrated_models.zip` | baseline DQNs trained with the measured parameters |
+| `guided/guided_models.zip`, `guided/kappa_models.zip` | trained networks (80 and 60) with their validation history |
+| `guided/results/` | per-episode results of every model, and the statistics |
+
+The files `PROTOCOL_guided_2026-12-29.md`, `PROTOCOL_guided_robustness_2026-12-29.md`,
+`PROTOCOL_guided_kappa_2026-12-29.md`, and `PROTOCOL_calibrated_2026-12-28.md` were written before the runs they describe.
+
+Run inside `code/`. `models_n3/` holds the baseline models with the assumed parameters and comes from the Zenodo archive.
+First unpack the three archives where they are; they create `guided/models/`, `guided/kappa_models/`, and `calibrated/models/`.
+
+```
+python guided_dqn.py --sim main --variant guided --seed 0 --out guided/models      # sim: main, cal; seeds 0-9
+python evaluate_guided.py main models_n3 guided/models guided/results
+python evaluate_guided.py cal calibrated/models guided/models guided/results
+python stats_guided.py guided/results
+```
+
+In the policy labels, `Ablation: cost prior` is "no backlog term", `Ablation: features` is "no rule", and
+`Ablation: features, lr` is "no rule, low rate" in the paper. `main` is the assumed and `cal` the measured parameter set.
+
+## Simulator and first stage
 
 The repository holds a small event-driven simulator of a four-node computing continuum: two
 Raspberry Pi 4 boards (master and peer), a laptop fog node and a cloud server. A Gymnasium environment
 wraps it, so that a scheduler can choose one node for each arriving IoT task. Sixteen schedulers are
 trained or tuned and evaluated on the same task sequences. They include several DQN reward designs,
-AW-DQN, PPO, tabular Q-learning, greedy rules and a genetic algorithm. Every number in the paper can
+AW-DQN, PPO, tabular Q-learning, greedy rules and a genetic algorithm. Every number of that study can
 be recomputed from the files here. The trained networks are in a separate Zenodo archive.
 
-All hardware, power and network values in `code/edge_fog_env.py` are modelling assumptions. They are
-not yet measurements; a later hardware stage will calibrate them.
+All hardware, power and network values in `code/edge_fog_env.py` are modelling assumptions. Measured values
+are in `code/calibrated_parameters.json`.
 
 ## Layout
 
@@ -98,7 +134,7 @@ All commands run inside `code/`. Where a time is given, it was measured on a 2-c
 | 10. Statistics, family (b) | `python stats5_family_b.py ../results/final5_test_raw.csv ../results/controls5_test_raw.csv` | `stats5_controls_family_b.csv` | 15 s |
 | 11. Mean ranks and Pareto sets | `python rank_methods.py ../results/final5_test_raw.csv ../results/controls5_test_raw.csv` | `ranks_12.csv`, `ranks_16.csv`, `pareto.csv` | seconds |
 | 12. Event traces | `python make_event_trace.py` | `results_event_trace/*.csv` | seconds |
-| 13. Result figures | `python make_result_figures.py ../results models_n3` | `figures/`: `fig5_main_metrics.png` is Fig. 5 of the paper; the validation-cost, placement, reward-control and dynamic figures are extra views not printed in the paper | seconds |
+| 13. Figures 3 and 5–8 | `python make_result_figures.py ../results models_n3` | `figures/` | seconds |
 
 You can skip steps 1–8 by using the stored results and the Zenodo models. With the stored CSV files,
 steps 9–12 give byte-identical copies of the files in `results/`.
